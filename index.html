@@ -18,6 +18,23 @@
     .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.2rem;box-shadow:var(--shadow)}.tense-card{border-top:4px solid var(--teal)}.tense-card h3{margin:0 0 .25rem;font-size:1.14rem}.tag{display:inline-block;color:#075d59;background:#e2f5f2;border-radius:999px;padding:.12rem .55rem;font-size:.75rem;font-weight:800;margin-bottom:.65rem}
     .structure{padding:.55rem .7rem;border-radius:8px;background:#f0f4f8;font: .93rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}.card p{margin:.55rem 0}.card ul{margin:.5rem 0;padding-left:1.2rem}.example{border-left:3px solid var(--gold);padding:.3rem .7rem;margin:.55rem 0;background:#fffaf0;border-radius:0 8px 8px 0}.example strong{color:#8b5a00}
     .callout{background:#eaf5f3;border:1px solid #c8e8e2;padding:1rem 1.1rem;border-radius:12px}.callout p{margin:.25rem 0}.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:white;box-shadow:var(--shadow)}table{width:100%;border-collapse:collapse;min-width:720px}th,td{text-align:left;padding:.8rem .9rem;border-bottom:1px solid var(--line);vertical-align:top}th{background:#eaf2ff;color:#173e70;font-size:.87rem}tbody tr:last-child td{border-bottom:0}td:first-child{font-weight:750}.mistake-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}.mistake{background:white;border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem}.wrong{color:#a33131;text-decoration:line-through}.right{color:#08704a;font-weight:750}.exercise{background:white;border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;margin:.75rem 0}.exercise p{margin:.25rem 0}.answers{margin-top:1rem;padding:1rem;background:#f1f7ff;border-radius:12px}.answers summary{cursor:pointer;font-weight:800;color:#173e70}.answers ol{margin:.7rem 0;padding-left:1.4rem}.small{font-size:.9rem;color:var(--muted)}footer{padding:2rem 0;background:#102e55;color:#dce9f8}footer p{margin:.25rem 0}
+
+    .level-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin:1rem 0}
+    .level-controls label{display:block;font-weight:750;font-size:.9rem;color:#173e70}
+    .level-controls select{display:block;width:100%;margin-top:.3rem;padding:.65rem .75rem;border:1px solid #b9c8d9;border-radius:9px;background:white;color:var(--ink);font:inherit}
+    .level-hint{padding:.8rem 1rem;background:#f1f7ff;border-radius:10px;color:#294766}
+    .level-exercise{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;margin:.75rem 0;box-shadow:var(--shadow)}
+    .level-exercise h3{font-size:1rem;margin:0 0 .3rem}
+    .level-exercise fieldset{border:0;padding:0;margin:.7rem 0}
+    .level-exercise legend{font-weight:700;margin-bottom:.4rem}
+    .choice{display:flex;align-items:flex-start;gap:.55rem;padding:.3rem .1rem}
+    .choice input{margin-top:.4rem;accent-color:var(--blue)}
+    .listen-button,.check-button{border:0;border-radius:8px;padding:.55rem .8rem;font:inherit;font-weight:750;cursor:pointer}
+    .listen-button{background:#e2f5f2;color:#075d59}.check-button{background:#1956a6;color:white;margin-top:.4rem}
+    .exercise-feedback{min-height:1.5em;margin:.55rem 0 0;font-weight:700}
+    .score{font-weight:800;color:#173e70}
+    @media(max-width:720px){.level-controls{grid-template-columns:1fr}}
+
     @media(max-width:720px){.hero{padding:3.1rem 0 2.3rem}.grid,.mistake-list{grid-template-columns:1fr}.section-head{display:block}.card{padding:1rem}nav .wrap{width:100%;padding-left:1rem;padding-right:1rem}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
@@ -30,7 +47,7 @@
   <span class="note">A learner-friendly guide for Portuguese speakers</span>
 </div></header>
 <nav aria-label="Page navigation"><div class="wrap">
-  <a href="#map">Quick map</a><a href="#present">Present</a><a href="#past">Past</a><a href="#future">Future</a><a href="#compare">Compare</a><a href="#portuguese">Common mistakes</a><a href="#practice">Practice</a>
+  <a href="#map">Quick map</a><a href="#present">Present</a><a href="#past">Past</a><a href="#future">Future</a><a href="#compare">Compare</a><a href="#portuguese">Common mistakes</a><a href="#level-practice">A1–B1 practice</a><a href="#practice">Tense exercises</a>
 </div></nav>
 <main class="wrap">
 <section id="map">
@@ -96,6 +113,24 @@
     <div class="mistake"><strong>8 · Continuous with a state verb</strong><p><span class="wrong">I'm knowing the answer.</span> → <span class="right">I know the answer.</span></p><p class="small">Verbs such as <em>know, need, believe</em> are not usually continuous in these meanings.</p></div>
   </div>
 </section>
+<section id="level-practice">
+  <div class="section-head"><div><h2>Choose your level and practise</h2><p>Pick an approximate CEFR level from A1 to B1. Answer each question, check your choice and listen to a model sentence in English.</p></div></div>
+  <div class="level-controls">
+    <label for="level-select">Practice level
+      <select id="level-select"><option value="A1">A1 · Beginner</option><option value="A2">A2 · Elementary</option><option value="B1">B1 · Intermediate</option></select>
+    </label>
+    <label for="voice-select">English voice
+      <select id="voice-select"><option value="">Loading available voices…</option></select>
+    </label>
+    <label for="speed-select">Speaking speed
+      <select id="speed-select"><option value="0.75">0.75× · Slow</option><option value="0.9">0.9× · Relaxed</option><option value="1" selected>1× · Normal</option><option value="1.1">1.1× · Brisk</option><option value="1.25">1.25× · Fast</option></select>
+    </label>
+  </div>
+  <p class="level-hint" id="level-hint">A1 focuses on familiar words, basic descriptions and simple present forms.</p>
+  <p class="score" id="practice-score" aria-live="polite">Correct answers: 0 of 3</p>
+  <div id="level-exercises"></div>
+  <p class="small" id="audio-note">Audio uses your browser's built-in speech synthesis. Available voices depend on your browser and device.</p>
+</section>
 <section id="practice">
   <div class="section-head"><div><h2>Practice</h2><p>Complete each sentence with the correct form of the verb in parentheses. Try first, then open the answer key.</p></div></div>
   <div class="exercise"><p><strong>1.</strong> My brother usually ______ (take) the bus to work.</p></div>
@@ -128,5 +163,93 @@
 <section><div class="callout"><p><strong>A quick decision routine:</strong> First locate the time. Then ask whether you mean a routine/fact (simple), an activity in progress (continuous), a completed action connected to a later point (perfect), or the duration of an activity up to that point (perfect continuous).</p></div></section>
 </main>
 <footer><div class="wrap"><p><strong>English Verb Tenses</strong> · A practical study page</p><p class="small" style="color:#c4d7ed">Examples are original and intended for learning. English has other ways to express time; choose the form that best matches your meaning and context.</p></div></footer>
+<script>
+(function(){
+  const exercises = {
+    A1: [
+      {prompt:"Choose the correct form: She ___ from Brazil.",choices:["am","is","are"],answer:1,example:"She is from Brazil.",why:"Use “is” with she, he or it."},
+      {prompt:"Choose the correct verb: They ___ coffee every morning.",choices:["drink","drinks","drinking"],answer:0,example:"They drink coffee every morning.",why:"Use the base verb with they in the present simple."},
+      {prompt:"Complete the question: ___ you like music?",choices:["Do","Are","Does"],answer:0,example:"Do you like music?",why:"Use “do” to make a present simple question with you."}
+    ],
+    A2: [
+      {prompt:"Choose the past form: Yesterday, I ___ a new café.",choices:["visit","visited","visiting"],answer:1,example:"Yesterday, I visited a new café.",why:"“Yesterday” is a finished past time, so use the past simple."},
+      {prompt:"Choose the correct form: Look! It ___.",choices:["rains","is raining","rained"],answer:1,example:"Look! It is raining.",why:"Use the present continuous for something happening now."},
+      {prompt:"Complete the plan: We ___ visit our cousins this weekend.",choices:["are going to","going","went"],answer:0,example:"We are going to visit our cousins this weekend.",why:"Use “be going to” for a plan or intention."}
+    ],
+    B1: [
+      {prompt:"Choose the correct form: I ___ here since 2022.",choices:["live","lived","have lived"],answer:2,example:"I have lived here since 2022.",why:"Use the present perfect for a situation that began in the past and continues now."},
+      {prompt:"Complete the second conditional: If I ___ more time, I'd learn Japanese.",choices:["have","had","will have"],answer:1,example:"If I had more time, I'd learn Japanese.",why:"Use past simple in the if-clause for an imagined situation."},
+      {prompt:"Choose the best form: The report ___ by Friday.",choices:["will finish","will be finished","finished"],answer:1,example:"The report will be finished by Friday.",why:"Use the future passive when the report receives the action."}
+    ]
+  };
+  const hints={A1:"A1 focuses on familiar words, basic descriptions and simple present forms.",A2:"A2 practises everyday situations, past events and simple plans.",B1:"B1 practises connected ideas, experience, imagined situations and more complex forms."};
+  const level=document.getElementById("level-select");
+  const list=document.getElementById("level-exercises");
+  const score=document.getElementById("practice-score");
+  const hint=document.getElementById("level-hint");
+  const voiceSelect=document.getElementById("voice-select");
+  const speedSelect=document.getElementById("speed-select");
+  let voices=[];
+  function refreshVoices(){
+    if(!("speechSynthesis" in window)){voiceSelect.innerHTML="";const o=document.createElement("option");o.textContent="Speech playback unavailable";voiceSelect.appendChild(o);voiceSelect.disabled=true;return;}
+    voices=window.speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith("en"));
+    const chosen=voiceSelect.value;
+    voiceSelect.innerHTML="";
+    const automatic=document.createElement("option");automatic.value="";automatic.textContent="Default English voice";voiceSelect.appendChild(automatic);
+    voices.forEach((v,i)=>{const o=document.createElement("option");o.value=String(i);o.textContent=v.name+" ("+v.lang+")";voiceSelect.appendChild(o);});
+    if(chosen!==""&&Number(chosen)<voices.length)voiceSelect.value=chosen;
+    voiceSelect.disabled=false;
+    if(!voices.length){automatic.textContent="Default device voice (English may vary)";}
+  }
+  function play(text){
+    if(!("speechSynthesis" in window)){document.getElementById("audio-note").textContent="Speech playback is not supported in this browser. Try a current version of Chrome, Edge, Safari or Firefox.";return;}
+    window.speechSynthesis.cancel();
+    const utterance=new SpeechSynthesisUtterance(text);
+    const selected=voiceSelect.value;
+    if(selected!==""&&voices[Number(selected)])utterance.voice=voices[Number(selected)];
+    else {const fallback=voices.find(v=>v.lang.toLowerCase().startsWith("en-US"))||voices.find(v=>v.lang.toLowerCase().startsWith("en-GB"))||voices[0];if(fallback)utterance.voice=fallback;}
+    utterance.lang=utterance.voice?utterance.voice.lang:"en-US";
+    utterance.rate=Number(speedSelect.value)||1;
+    window.speechSynthesis.speak(utterance);
+  }
+  function render(){
+    const key=level.value;
+    hint.textContent=hints[key];
+    list.innerHTML="";
+    let correct=0;
+    score.textContent="Correct answers: 0 of "+exercises[key].length;
+    exercises[key].forEach((item,index)=>{
+      const card=document.createElement("article");card.className="level-exercise";card.dataset.index=String(index);
+      const title=document.createElement("h3");title.textContent=key+" · Exercise "+(index+1);card.appendChild(title);
+      const listen=document.createElement("button");listen.type="button";listen.className="listen-button";listen.textContent="▶ Play example audio";listen.setAttribute("aria-label","Play audio: "+item.example);listen.addEventListener("click",()=>play(item.example));card.appendChild(listen);
+      const form=document.createElement("form");form.className="answer-form";
+      const fieldset=document.createElement("fieldset");const legend=document.createElement("legend");legend.textContent=item.prompt;fieldset.appendChild(legend);
+      item.choices.forEach((choice,choiceIndex)=>{
+        const label=document.createElement("label");label.className="choice";
+        const input=document.createElement("input");input.type="radio";input.name="q"+key+index;input.value=String(choiceIndex);input.required=true;
+        const text=document.createElement("span");text.textContent=choice;label.append(input,text);fieldset.appendChild(label);
+      });
+      form.appendChild(fieldset);
+      const check=document.createElement("button");check.type="submit";check.className="check-button";check.textContent="Check answer";form.appendChild(check);
+      const feedback=document.createElement("p");feedback.className="exercise-feedback";feedback.setAttribute("aria-live","polite");form.appendChild(feedback);
+      form.addEventListener("submit",event=>{
+        event.preventDefault();
+        const selected=form.querySelector('input[type="radio"]:checked');
+        if(!selected)return;
+        if(Number(selected.value)===item.answer){
+          feedback.textContent="Correct! "+item.why;feedback.style.color="#08704a";
+          if(card.dataset.scored!=="true"){card.dataset.scored="true";correct++;score.textContent="Correct answers: "+correct+" of "+exercises[key].length;}
+        }else{feedback.textContent="Not quite. Try again. "+item.why;feedback.style.color="#a33131";}
+      });
+      card.appendChild(form);list.appendChild(card);
+    });
+  }
+  level.addEventListener("change",render);
+  if("speechSynthesis" in window){refreshVoices();window.speechSynthesis.addEventListener("voiceschanged",refreshVoices);}
+  else refreshVoices();
+  render();
+})();
+</script>
+
 </body>
 </html>
