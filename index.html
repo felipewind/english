@@ -122,10 +122,10 @@
   </div>
 </section>
 <section id="level-practice">
-  <div class="section-head"><div><h2>Choose your level and practise</h2><p>Pick an approximate CEFR level from A1 to B1. Answer each question, check your choice and listen to a model sentence in English.</p></div></div>
+  <div class="section-head"><div><h2>Choose your level and practise</h2><p>Pick an approximate CEFR level from A1 to C2. Answer each question, check your choice and listen to a model sentence in English.</p></div></div>
   <div class="level-controls">
     <label for="level-select">Practice level
-      <select id="level-select"><option value="A1">A1 · Beginner</option><option value="A2">A2 · Elementary</option><option value="B1">B1 · Intermediate</option></select>
+      <select id="level-select"><option value="A1">A1 · Beginner</option><option value="A2">A2 · Elementary</option><option value="B1">B1 · Intermediate</option><option value="B2">B2 · Upper intermediate</option><option value="C1">C1 · Advanced</option><option value="C2">C2 · Proficient</option></select>
     </label>
     <label for="voice-select">English voice
       <select id="voice-select"><option value="">Loading available voices…</option></select>
@@ -188,9 +188,24 @@
       {prompt:"Choose the correct form: I ___ here since 2022.",choices:["live","lived","have lived"],answer:2,example:"I have lived here since 2022.",why:"Use the present perfect for a situation that began in the past and continues now."},
       {prompt:"Complete the second conditional: If I ___ more time, I'd learn Japanese.",choices:["have","had","will have"],answer:1,example:"If I had more time, I'd learn Japanese.",why:"Use past simple in the if-clause for an imagined situation."},
       {prompt:"Choose the best form: The report ___ by Friday.",choices:["will finish","will be finished","finished"],answer:1,example:"The report will be finished by Friday.",why:"Use the future passive when the report receives the action."}
+    ],
+    B2: [
+      {prompt:"Complete the inversion: Hardly ___ the station when the train pulled away.",choices:["we had reached","had we reached","did we reach"],answer:1,example:"Hardly had we reached the station when the train pulled away.",why:"After fronted “hardly,” use subject–auxiliary inversion; the usual pair is “hardly … when.”"},
+      {prompt:"Choose the correct verb form: If she ___ earlier, she wouldn't have missed the deadline.",choices:["had started","started","would start"],answer:0,example:"If she had started earlier, she wouldn't have missed the deadline.",why:"This is a third conditional: past perfect in the if-clause and “would have” in the result."},
+      {prompt:"Complete the sentence: The new policy is expected ___ next month.",choices:["taking effect","to take effect","take effect"],answer:1,example:"The new policy is expected to take effect next month.",why:"“Expect” in the passive is followed by a to-infinitive: “is expected to…”."}
+    ],
+    C1: [
+      {prompt:"Complete the inversion: Not until the meeting ended ___ the scale of the problem.",choices:["we understood","did we understand","we had understood"],answer:1,example:"Not until the meeting ended did we understand the scale of the problem.",why:"A negative time phrase at the beginning triggers subject–auxiliary inversion in the main clause."},
+      {prompt:"Choose the formal verb form: It is imperative that every applicant ___ the form by Friday.",choices:["submits","submit","submitted"],answer:1,example:"It is imperative that every applicant submit the form by Friday.",why:"Formal recommendations and requirements can use the mandative subjunctive: the base verb after “that.”"},
+      {prompt:"Complete the reduced relative clause: The proposal, ___ by the board last week, will be introduced in June.",choices:["approving","approved","was approved"],answer:1,example:"The proposal, approved by the board last week, will be introduced in June.",why:"“Approved by the board” is a reduced passive relative clause describing the proposal."}
+    ],
+    C2: [
+      {prompt:"Complete the inversion: No sooner ___ the keynote than the audience began asking questions.",choices:["she had finished","had she finished","did she finish"],answer:1,example:"No sooner had she finished the keynote than the audience began asking questions.",why:"The fixed pattern “no sooner … than” uses inversion and usually the past perfect."},
+      {prompt:"Choose the most precise verb: His apology did little to ___ the criticism, which intensified after further details emerged.",choices:["quell","endorse","perpetuate"],answer:0,example:"His apology did little to quell the criticism, which intensified after further details emerged.",why:"“Quell criticism” means to calm or put a stop to it; the context contrasts with criticism intensifying."},
+      {prompt:"Choose the correct form: By the time the discrepancy was detected, the records ___ for over a decade.",choices:["were systematically misfiled","had been systematically misfiled","have been systematically misfiled"],answer:1,example:"By the time the discrepancy was detected, the records had been systematically misfiled for over a decade.",why:"Use the past perfect passive for an ongoing or repeated past condition that existed before another past event."}
     ]
   };
-  const hints={A1:"A1 focuses on familiar words, basic descriptions and simple present forms.",A2:"A2 practises everyday situations, past events and simple plans.",B1:"B1 practises connected ideas, experience, imagined situations and more complex forms."};
+  const hints={A1:"A1 focuses on familiar words, basic descriptions and simple present forms.",A2:"A2 practises everyday situations, past events and simple plans.",B1:"B1 practises connected ideas, experience, imagined situations and more complex forms.",B2:"B2 practises inversion, conditionals and more complex verb patterns.",C1:"C1 practises formal grammar and reduced clauses in precise contexts.",C2:"C2 practises advanced inversion, nuanced vocabulary and complex time relationships."};
   const level=document.getElementById("level-select");
   const list=document.getElementById("level-exercises");
   const score=document.getElementById("practice-score");
