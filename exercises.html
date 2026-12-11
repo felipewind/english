@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Roadmap interativo de exercícios de inglês por categorias: tempos verbais, verbos irregulares, modais, condicionais, voz passiva, discurso indireto, phrasal verbs e essenciais.">
+  <title>English Exercises Roadmap — Exercícios por categoria</title>
+  <style>
+    :root{color-scheme:light;--ink:#17212b;--muted:#526274;--paper:#f4f7fb;--card:#fff;--line:#dce4ed;--blue:#1956a6;--teal:#087f78;--gold:#f2bd55;--soft:#eaf2ff;--green:#08704a;--red:#a33131;--shadow:0 10px 28px rgba(23,42,69,.08)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:var(--blue)}a:focus,button:focus,input:focus{outline:3px solid #f0a928;outline-offset:3px}.wrap{width:min(1120px,calc(100% - 2rem));margin:auto}
+    .hero{padding:4.5rem 0 3rem;background:linear-gradient(125deg,#102e55,#1956a6 58%,#087f78);color:#fff}
+    .eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#bdeae5}
+    .hero h1{font-size:clamp(2.4rem,7vw,4.6rem);line-height:1.05;max-width:850px;margin:.6rem 0 1rem;letter-spacing:-.04em}
+    .hero p{font-size:1.12rem;max-width:760px;color:#e4efff}.hero .note{display:inline-block;margin-top:1rem;padding:.55rem .8rem;border:1px solid #ffffff55;border-radius:999px;font-size:.88rem}
+    nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 4px 14px #162b4510}
+    nav .wrap{display:flex;gap:.35rem;overflow:auto;padding:.65rem 0;white-space:nowrap}nav a{text-decoration:none;font-size:.88rem;font-weight:700;padding:.45rem .68rem;border-radius:999px}nav a:hover{background:var(--soft)}
+    main{padding:2rem 0 4rem}section{scroll-margin-top:5.2rem;margin:2.4rem 0}
+    .section-head{margin-bottom:1rem}.section-head h2{font-size:clamp(1.55rem,4vw,2.25rem);line-height:1.15;margin:0;letter-spacing:-.025em}.section-head p{color:var(--muted);margin:.35rem 0 0;max-width:760px}
+    .progress-card,.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.2rem;box-shadow:var(--shadow)}
+    .progress-top{display:flex;justify-content:space-between;gap:1rem;align-items:center;flex-wrap:wrap}.progress-top strong{font-size:1.1rem}
+    .bar{height:14px;background:#e6edf5;border-radius:999px;overflow:hidden;margin:.8rem 0}.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--teal));transition:width .35s ease}
+    button{font:inherit;cursor:pointer;border-radius:999px;border:1px solid var(--line);background:#fff;padding:.5rem .9rem;font-weight:750;color:var(--ink)}button:hover{background:var(--soft)}
+    .roadmap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+    .step{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.1rem;box-shadow:var(--shadow);text-decoration:none;color:inherit;display:block}
+    .step:hover{border-color:#9fc2ea}.step .num{width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:#173e70;font-weight:900;margin-bottom:.7rem}
+    .step.done .num{background:#dff5ec;color:var(--green)}.step h3{margin:.1rem 0 .25rem;line-height:1.25}.step p{margin:.25rem 0;color:var(--muted);font-size:.94rem}
+    .tag{display:inline-block;color:#075d59;background:#e2f5f2;border-radius:999px;padding:.12rem .55rem;font-size:.75rem;font-weight:800}
+    .step .status{font-weight:800;color:#173e70}.step.done .status{color:var(--green)}
+    .category-head{display:flex;justify-content:space-between;gap:1rem;align-items:start;flex-wrap:wrap}
+    .structure{padding:.55rem .7rem;border-radius:8px;background:#f0f4f8;font:.93rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere;margin:.7rem 0}
+    .tip{border-left:3px solid var(--gold);padding:.35rem .75rem;margin:.7rem 0;background:#fffaf0;border-radius:0 8px 8px 0}
+    .exercises{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1rem}
+    .exercise{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;box-shadow:var(--shadow)}
+    .exercise.correct{border-color:#8fd0b6}.exercise h3{margin:0 0 .5rem;font-size:1rem;color:#173e70}
+    fieldset{border:0;padding:0;margin:0}legend{font-weight:700;margin-bottom:.65rem}
+    .choice{display:flex;gap:.55rem;align-items:center;padding:.5rem .65rem;border:1px solid var(--line);border-radius:10px;margin:.45rem 0;cursor:pointer}.choice:hover{background:#f7faff}
+    .actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem}.check{background:var(--blue);border-color:var(--blue);color:#fff}.check:hover{background:#144a8c}
+    .feedback{min-height:1.6em;margin:.7rem 0 0}.feedback.ok{color:var(--green);font-weight:700}.feedback.no{color:var(--red);font-weight:700}
+    .table-tools{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin:1rem 0}.table-tools input{font:inherit;padding:.6rem .8rem;border:1px solid var(--line);border-radius:999px;min-width:min(340px,100%)}
+    .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--shadow)}
+    table{width:100%;border-collapse:collapse;min-width:680px}th,td{text-align:left;padding:.75rem .9rem;border-bottom:1px solid var(--line)}th{background:#eaf2ff;color:#173e70;font-size:.87rem}tbody tr:last-child td{border-bottom:0}td:first-child{font-weight:800}
+    .routine{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.routine .card h3{margin-top:0}
+    footer{padding:2rem 0 3rem;color:var(--muted)}
+    @media(max-width:900px){.roadmap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:720px){.hero{padding:3.1rem 0 2.3rem}.exercises,.routine,.roadmap{grid-template-columns:1fr}nav .wrap{width:100%;padding:.5rem .75rem;overflow:visible;flex-wrap:wrap;white-space:normal}nav a{font-size:.8rem;padding:.3rem .5rem}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar span{transition:none}}
+  </style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">Practice by category · Pratique por categoria</div>
+  <h1>English Exercises Roadmap</h1>
+  <p>Um caminho de estudos em 8 etapas, do essencial ao intermediário: tempos verbais, verbos irregulares, modais, condicionais e muito mais. Responda, confira na hora e acompanhe seu progresso neste navegador.</p>
+  <span class="note">48 exercícios · explicações em português · áudio nos exemplos</span>
+</div></header>
+
+<nav aria-label="Navegação da página"><div class="wrap">
+  <a href="index.html">← Verb tenses guide</a><a href="#roadmap">Roadmap</a><a href="#verb-tenses">Verb tenses</a><a href="#irregular-verbs">Irregular verbs</a><a href="#modals">Modals</a><a href="#conditionals">Conditionals</a><a href="#passive">Passive</a><a href="#reported">Reported speech</a><a href="#phrasal">Phrasal verbs</a><a href="#essentials">Essentials</a>
+</div></nav>
+
+<main class="wrap">
+  <section aria-labelledby="progress-title">
+    <div class="progress-card">
+      <div class="progress-top"><strong id="progress-title">Seu progresso</strong><span id="progress-text">0 de 48 exercícios corretos</span></div>
+      <div class="bar" aria-hidden="true"><span id="progress-bar"></span></div>
+      <p>Complete uma categoria acertando os 6 exercícios dela. Você pode refazer quando quiser: o progresso fica salvo neste navegador.</p>
+      <button type="button" id="reset-progress">Reset progress · Zerar progresso</button>
+    </div>
+  </section>
+
+  <section id="roadmap">
+    <div class="section-head"><h2>O roadmap</h2><p>Siga a ordem para construir a base, ou pule direto para a categoria que você quer revisar hoje.</p></div>
+    <div class="roadmap" id="roadmap-list"></div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>Uma rotina simples de 15 minutos</h2><p>Constância vence maratona. Um jeito prático de usar esta página:</p></div>
+    <div class="routine">
+      <article class="card"><h3>1 · Warm up (3 min)</h3><p>Releia a dica da categoria e fale os exemplos em voz alta com o botão de áudio.</p></article>
+      <article class="card"><h3>2 · Practice (9 min)</h3><p>Faça os 6 exercícios sem consultar a resposta. Errou? Leia a explicação e tente de novo.</p></article>
+      <article class="card"><h3>3 · Make it yours (3 min)</h3><p>Crie uma frase sua usando a estrutura, sobre sua vida ou seu trabalho. É isso que fixa.</p></article>
+    </div>
+  </section>
+
+  <div id="categories"></div>
+
+  <section id="verb-table">
+    <div class="section-head"><h2>Irregular verbs table</h2><p>Tabela de consulta rápida com os verbos irregulares mais úteis. Busque em inglês ou português.</p></div>
+    <div class="table-tools">
+      <label for="verb-search"><strong>Search · Buscar</strong></label>
+      <input id="verb-search" type="search" placeholder="Ex.: go, went, ir, comprar…" autocomplete="off">
+      <span id="verb-count" aria-live="polite"></span>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Base form (V1)</th><th>Past simple (V2)</th><th>Past participle (V3)</th><th>Significado</th></tr></thead>
+      <tbody id="verb-rows"></tbody>
+    </table></div>
+  </section>
+</main>
+
+<footer><div class="wrap"><p>Keep going — a little English every day. · <a href="index.html">Voltar ao guia de tempos verbais</a></p></div></footer>
+
+<script>
+(function(){
+  "use strict";
+  const categories=[
+    {id:"verb-tenses",title:"Verb Tenses",pt:"Tempos verbais",level:"A2–B1",goal:"Escolher o tempo certo para rotina, momento atual, experiência e futuro.",structure:"present simple · present continuous · present perfect · past continuous · past perfect · future continuous",tip:"Pergunte: é rotina, está acontecendo agora, tem ligação com o presente ou já terminou em um momento definido? A resposta aponta o tempo verbal.",exercises:[
+      {q:"She ___ to work every day.",choices:["go","goes","going","went"],answer:1,why:"Rotina no present simple: com he/she/it, o verbo ganha -s.",example:"She goes to work every day."},
+      {q:"Look! It ___ right now.",choices:["rains","rained","is raining","has rain"],answer:2,why:"“Look!” e “right now” indicam ação em andamento: present continuous.",example:"Look! It is raining right now."},
+      {q:"I ___ this movie before.",choices:["have seen","saw yesterday","am see","sees"],answer:0,why:"Experiência sem momento definido: present perfect (have + particípio).",example:"I have seen this movie before."},
+      {q:"At 8 p.m. last night, I ___ dinner.",choices:["cook","cooks","have cook","was cooking"],answer:3,why:"Ação em andamento em um momento específico do passado: past continuous.",example:"At 8 p.m. last night, I was cooking dinner."},
+      {q:"By the time we arrived, the film ___.",choices:["starts","had started","start","is start"],answer:1,why:"O filme começou antes de outro momento passado: past perfect (had + particípio).",example:"By the time we arrived, the film had started."},
+      {q:"Tomorrow at this time, we ___ to Lisbon.",choices:["fly yesterday","flies","will be flying","flown"],answer:2,why:"Ação em andamento em um momento futuro: future continuous (will be + -ing).",example:"Tomorrow at this time, we will be flying to Lisbon."}
+    ]},
+    {id:"irregular-verbs",title:"Irregular Verbs",pt:"Verbos irregulares",level:"A2",goal:"Dominar V2 e V3 dos verbos mais frequentes, sem inventar “goed” ou “eated”.",structure:"go → went → gone · eat → ate → eaten · lose → lost → lost",tip:"Aprenda em trios (V1–V2–V3) e em frases. Depois dos exercícios, use a tabela no fim da página para revisar.",exercises:[
+      {q:"Yesterday, we ___ to the beach.",choices:["goed","went","gone","goes"],answer:1,why:"Passado de go é went. Gone é o particípio, usado com have/has/had.",example:"Yesterday, we went to the beach."},
+      {q:"She has ___ her keys again.",choices:["losed","lose","lost","losing"],answer:2,why:"Depois de has, use o particípio: lose → lost → lost.",example:"She has lost her keys again."},
+      {q:"They ___ a great time at the party last night.",choices:["had","haved","has","having"],answer:0,why:"Passado de have é had — também na expressão have a great time.",example:"They had a great time at the party last night."},
+      {q:"I have never ___ sushi.",choices:["ate","eat","eaten","eats"],answer:2,why:"Depois de have, use o particípio: eat → ate → eaten.",example:"I have never eaten sushi."},
+      {q:"He ___ me the truth yesterday.",choices:["telled","tell","telling","told"],answer:3,why:"Passado de tell é told: tell → told → told.",example:"He told me the truth yesterday."},
+      {q:"The window was ___ by the wind.",choices:["break","broke","broken","breaks"],answer:2,why:"Na voz passiva, use o particípio: break → broke → broken.",example:"The window was broken by the wind."}
+    ]},
+    {id:"modals",title:"Modal Verbs",pt:"Verbos modais",level:"A2–B1",goal:"Expressar habilidade, permissão, obrigação, conselho e possibilidade.",structure:"can / could / must / mustn't / should / might + verbo na forma base",tip:"Modal não ganha -s e não usa “to” depois: “She can swim”, nunca “she cans to swim”.",exercises:[
+      {q:"You ___ smoke here. It's forbidden.",choices:["mustn't","don't have to","might not","can"],answer:0,why:"Mustn't é proibição. Don't have to significa apenas “não precisa”.",example:"You mustn't smoke here. It's forbidden."},
+      {q:"___ you help me, please?",choices:["Must","Could","Shouldn't","Mightn't"],answer:1,why:"Could é um pedido educado: “Você poderia me ajudar?”",example:"Could you help me, please?"},
+      {q:"She ___ speak three languages.",choices:["cans","can to","can","is can"],answer:2,why:"Can expressa habilidade e vem seguido do verbo na forma base.",example:"She can speak three languages."},
+      {q:"You look tired. You ___ rest.",choices:["should","mustn't","can't","mightn't"],answer:0,why:"Should é conselho ou recomendação.",example:"You look tired. You should rest."},
+      {q:"Take an umbrella. It ___ rain later.",choices:["must to","might","shouldn't","can't to"],answer:1,why:"Might expressa possibilidade: “pode ser que chova”.",example:"Take an umbrella. It might rain later."},
+      {q:"When I was five, I ___ swim, but now I can.",choices:["can't","mustn't","shouldn't","couldn't"],answer:3,why:"Couldn't é a incapacidade no passado, em contraste com o presente.",example:"When I was five, I couldn't swim, but now I can."}
+    ]},
+    {id:"conditionals",title:"Conditionals",pt:"Condicionais",level:"B1",goal:"Falar de fatos, planos prováveis, hipóteses e arrependimentos.",structure:"If + present, present · If + present, will · If + past, would · If + had + V3, would have + V3",tip:"Pense em distância da realidade: fato (0), provável (1), imaginário (2) e passado que não aconteceu (3).",exercises:[
+      {q:"If you heat ice, it ___.",choices:["melts","would melt","would have melted","melted"],answer:0,why:"Fato geral, condicional zero: if + present, present.",example:"If you heat ice, it melts."},
+      {q:"If it rains tomorrow, we ___ at home.",choices:["would stay","will stay","stayed","would have stayed"],answer:1,why:"Situação futura provável, condicional 1: if + present, will + verbo.",example:"If it rains tomorrow, we will stay at home."},
+      {q:"If I ___ rich, I would travel the world.",choices:["am","will be","were","had been"],answer:2,why:"Hipótese imaginária, condicional 2: if + past (were para todos), would + verbo.",example:"If I were rich, I would travel the world."},
+      {q:"If you had studied, you ___ the exam.",choices:["would pass","will pass","pass","would have passed"],answer:3,why:"Passado que não aconteceu, condicional 3: if + had + V3, would have + V3.",example:"If you had studied, you would have passed the exam."},
+      {q:"Unless you hurry, you ___ late.",choices:["will be","would be","were","had been"],answer:0,why:"Unless significa “se não” (if not): “Se você não se apressar, vai se atrasar.”",example:"Unless you hurry, you will be late."},
+      {q:"If she ___ earlier, she would catch the bus.",choices:["leaves","left","will leave","had left"],answer:1,why:"Would na segunda parte pede past simple depois de if: condicional 2.",example:"If she left earlier, she would catch the bus."}
+    ]},
+    {id:"passive",title:"Passive Voice",pt:"Voz passiva",level:"B1",goal:"Destacar a ação ou o resultado quando quem fez não importa ou não é conhecido.",structure:"be (no tempo certo) + past participle (V3)",tip:"Só o verbo be muda de tempo; o particípio fica igual: is built, was built, will be built.",exercises:[
+      {q:"The house ___ in 1990.",choices:["built","was built","is build","builds"],answer:1,why:"Passado definido (1990): was + particípio.",example:"The house was built in 1990."},
+      {q:"English ___ in many countries.",choices:["speaks","is spoken","speak","spoke"],answer:1,why:"Fato geral no presente: is + particípio (speak → spoken).",example:"English is spoken in many countries."},
+      {q:"The report ___ tomorrow.",choices:["will finish","finishes","will be finished","is finish"],answer:2,why:"Futuro passivo: will be + particípio.",example:"The report will be finished tomorrow."},
+      {q:"My bike has ___!",choices:["stole","been stolen","steal","stealing"],answer:1,why:"Present perfect passivo: has been + particípio.",example:"My bike has been stolen!"},
+      {q:"The windows ___ every week.",choices:["are cleaned","cleans","cleaned yesterday","is clean"],answer:0,why:"Rotina no presente, sujeito plural: are + particípio.",example:"The windows are cleaned every week."},
+      {q:"A new bridge ___ right now.",choices:["builds","is being built","built","build"],answer:1,why:"Ação em andamento agora: is being + particípio.",example:"A new bridge is being built right now."}
+    ]},
+    {id:"reported",title:"Reported Speech",pt:"Discurso indireto",level:"B1",goal:"Contar o que alguém disse, perguntou ou pediu, ajustando tempo e pronomes.",structure:"“I am tired.” → She said (that) she was tired.",tip:"Ao relatar, o tempo geralmente volta um passo: am → was, will → would, have done → had done.",exercises:[
+      {q:"“I am tired,” she said. → She said she ___ tired.",choices:["is","was","am","be"],answer:1,why:"Present simple vira past simple no discurso indireto.",example:"She said she was tired."},
+      {q:"“I will call you,” he said. → He said he ___ call me.",choices:["will","would","calls","call"],answer:1,why:"Will vira would ao relatar.",example:"He said he would call me."},
+      {q:"“Where do you live?” she asked. → She asked where I ___.",choices:["live","lived","do live","living"],answer:1,why:"Pergunta relatada usa ordem de frase afirmativa e volta o tempo: lived.",example:"She asked where I lived."},
+      {q:"“Don't touch it,” he told me. → He told me ___ touch it.",choices:["to not","not to","don't","no"],answer:1,why:"Ordem negativa relatada: told me not to + verbo.",example:"He told me not to touch it."},
+      {q:"“I have finished,” Ana said. → Ana said she ___ finished.",choices:["has","have","had","finishes"],answer:2,why:"Present perfect vira past perfect: had finished.",example:"Ana said she had finished."},
+      {q:"“Can you help?” he asked. → He asked if I ___ help.",choices:["can","could","cans","help"],answer:1,why:"Pergunta de sim/não usa if, e can vira could.",example:"He asked if I could help."}
+    ]},
+    {id:"phrasal",title:"Phrasal Verbs",pt:"Phrasal verbs",level:"B1",goal:"Usar as combinações de verbo + partícula que aparecem o tempo todo na conversa.",structure:"take off · look up · put off · give up · run out of",tip:"O significado nem sempre é a soma das partes. Aprenda cada phrasal verb dentro de uma frase completa.",exercises:[
+      {q:"Please ___ your shoes before entering.",choices:["take off","take up","look after","put on yesterday"],answer:0,why:"Take off é tirar (roupa, sapatos). O oposto é put on.",example:"Please take off your shoes before entering."},
+      {q:"I need to ___ this word in the dictionary.",choices:["look up","look after","give up","run out"],answer:0,why:"Look up é procurar uma informação ou palavra.",example:"I need to look up this word in the dictionary."},
+      {q:"The meeting was ___ until Friday.",choices:["put off","taken after","looked up","given up"],answer:0,why:"Put off é adiar.",example:"The meeting was put off until Friday."},
+      {q:"She ___ her mother; they look and act alike.",choices:["takes after","takes off","puts off","looks up"],answer:0,why:"Take after é parecer-se com um familiar mais velho.",example:"She takes after her mother."},
+      {q:"Don't give ___! Keep trying.",choices:["off","up","after","out"],answer:1,why:"Give up é desistir.",example:"Don't give up! Keep trying."},
+      {q:"We ran ___ of milk this morning.",choices:["up","after","out","off"],answer:2,why:"Run out of é ficar sem algo.",example:"We ran out of milk this morning."}
+    ]},
+    {id:"essentials",title:"Essentials",pt:"Artigos, preposições e comparativos",level:"A2",goal:"Acertar os detalhes pequenos que aparecem em quase toda frase.",structure:"a / an / the · in / on / at · bigger than · the biggest",tip:"Use an antes de som de vogal (an honest person), at para pontos e horários, in para meses, anos e cidades.",exercises:[
+      {q:"She is ___ honest person.",choices:["a","an","the","—"],answer:1,why:"Honest começa com som de vogal (o h é mudo), então use an.",example:"She is an honest person."},
+      {q:"I was born ___ 1995.",choices:["on","at","in","by"],answer:2,why:"Anos e meses usam in: in 1995, in December.",example:"I was born in 1995."},
+      {q:"This book is ___ than that one.",choices:["more interesting","interestinger","most interesting","interestingest"],answer:0,why:"Adjetivos longos usam more + adjetivo + than.",example:"This book is more interesting than that one."},
+      {q:"He is very good ___ math.",choices:["in","at","on","for"],answer:1,why:"A combinação fixa é good at (e bad at).",example:"He is very good at math."},
+      {q:"We arrived ___ the airport at 7.",choices:["in","on","to","at"],answer:3,why:"Arrive at para lugares específicos; arrive in para cidades e países.",example:"We arrived at the airport at 7."},
+      {q:"Mount Everest is ___ mountain in the world.",choices:["higher","the highest","most high","high"],answer:1,why:"Superlativo usa the + -est: the highest.",example:"Mount Everest is the highest mountain in the world."}
+    ]}
+  ];
+
+  const verbs=[
+    ["be","was / were","been","ser / estar"],["become","became","become","tornar-se"],["begin","began","begun","começar"],["break","broke","broken","quebrar"],["bring","brought","brought","trazer"],["buy","bought","bought","comprar"],["choose","chose","chosen","escolher"],["come","came","come","vir"],["do","did","done","fazer"],["drink","drank","drunk","beber"],["drive","drove","driven","dirigir"],["eat","ate","eaten","comer"],["fall","fell","fallen","cair"],["feel","felt","felt","sentir"],["find","found","found","encontrar"],["fly","flew","flown","voar"],["forget","forgot","forgotten","esquecer"],["get","got","gotten / got","obter / ficar"],["give","gave","given","dar"],["go","went","gone","ir"],["grow","grew","grown","crescer / cultivar"],["have","had","had","ter"],["know","knew","known","saber / conhecer"],["leave","left","left","sair / deixar"],["lose","lost","lost","perder"],["make","made","made","fazer / criar"],["pay","paid","paid","pagar"],["read","read","read","ler"],["run","ran","run","correr"],["say","said","said","dizer"],["see","saw","seen","ver"],["sell","sold","sold","vender"],["send","sent","sent","enviar"],["sing","sang","sung","cantar"],["speak","spoke","spoken","falar"],["spend","spent","spent","gastar / passar (tempo)"],["take","took","taken","pegar / levar"],["teach","taught","taught","ensinar"],["tell","told","told","contar / dizer"],["think","thought","thought","pensar / achar"],["understand","understood","understood","entender"],["wear","wore","worn","vestir / usar"],["win","won","won","vencer / ganhar"],["write","wrote","written","escrever"]
+  ];
+
+  const STORAGE_KEY="english-roadmap-progress-v1";
+  let done=new Set();
+  try{done=new Set(JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]"));}catch(e){done=new Set();}
+  const total=categories.reduce((n,c)=>n+c.exercises.length,0);
+
+  function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(Array.from(done)));}catch(e){}}
+  function play(text){
+    if(!("speechSynthesis" in window))return;
+    window.speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);
+    const voices=window.speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith("en"));
+    u.voice=voices.find(v=>v.lang.toLowerCase().startsWith("en-us"))||voices[0]||null;
+    u.lang=u.voice?u.voice.lang:"en-US";
+    window.speechSynthesis.speak(u);
+  }
+
+  const roadmap=document.getElementById("roadmap-list");
+  const container=document.getElementById("categories");
+
+  categories.forEach(function(cat,ci){
+    const step=document.createElement("a");
+    step.className="step";step.href="#"+cat.id;step.id="step-"+cat.id;
+    step.innerHTML='<span class="num">'+(ci+1)+'</span><span class="tag">'+cat.level+'</span><h3>'+cat.title+'</h3><p>'+cat.pt+'</p><p>'+cat.goal+'</p><p class="status"></p>';
+    roadmap.appendChild(step);
+
+    const section=document.createElement("section");section.id=cat.id;
+    const head=document.createElement("div");head.className="card";
+    head.innerHTML='<div class="category-head"><div><span class="tag">ETAPA '+(ci+1)+' · '+cat.level+'</span><h2 style="margin:.4rem 0 .2rem">'+cat.title+'</h2><p style="margin:0;color:var(--muted)">'+cat.pt+' — '+cat.goal+'</p></div><strong class="cat-score"></strong></div><div class="structure">'+cat.structure+'</div><div class="tip"><strong>Dica:</strong> '+cat.tip+'</div>';
+    section.appendChild(head);
+
+    const grid=document.createElement("div");grid.className="exercises";
+    cat.exercises.forEach(function(item,ei){
+      const key=cat.id+"-"+ei;
+      const card=document.createElement("article");card.className="exercise";card.dataset.key=key;
+      const title=document.createElement("h3");title.textContent="Exercise "+(ei+1)+" of "+cat.exercises.length;card.appendChild(title);
+      const form=document.createElement("form");
+      const fieldset=document.createElement("fieldset");
+      const legend=document.createElement("legend");legend.textContent=item.q;fieldset.appendChild(legend);
+      const order=item.choices.map(function(_,i){return i;}).sort(function(a,b){
+        const seed=function(n){let h=0;const s=key+"-"+n;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h;};
+        return seed(a)-seed(b);
+      });
+      order.forEach(function(choiceIndex){
+        const choice=item.choices[choiceIndex];
+        const label=document.createElement("label");label.className="choice";
+        const input=document.createElement("input");input.type="radio";input.name=key;input.value=String(choiceIndex);input.required=true;
+        const span=document.createElement("span");span.textContent=choice;
+        label.append(input,span);fieldset.appendChild(label);
+      });
+      form.appendChild(fieldset);
+      const actions=document.createElement("div");actions.className="actions";
+      const check=document.createElement("button");check.type="submit";check.className="check";check.textContent="Check · Conferir";
+      const listen=document.createElement("button");listen.type="button";listen.textContent="▶ Listen to the example";
+      listen.setAttribute("aria-label","Ouvir o exemplo: "+item.example);
+      listen.addEventListener("click",function(){play(item.example);});
+      actions.append(check,listen);form.appendChild(actions);
+      const feedback=document.createElement("p");feedback.className="feedback";feedback.setAttribute("aria-live","polite");form.appendChild(feedback);
+      form.addEventListener("submit",function(event){
+        event.preventDefault();
+        const selected=form.querySelector('input[type="radio"]:checked');
+        if(!selected)return;
+        if(Number(selected.value)===item.answer){
+          feedback.textContent="Correct! "+item.why;feedback.className="feedback ok";
+          done.add(key);save();refresh();
+        }else{
+          feedback.textContent="Not quite. "+item.why+" Tente de novo.";feedback.className="feedback no";
+        }
+      });
+      card.appendChild(form);grid.appendChild(card);
+    });
+    section.appendChild(grid);container.appendChild(section);
+  });
+
+  function refresh(){
+    document.getElementById("progress-text").textContent=done.size+" de "+total+" exercícios corretos";
+    document.getElementById("progress-bar").style.width=(total?Math.round(done.size/total*100):0)+"%";
+    categories.forEach(function(cat){
+      const count=cat.exercises.filter(function(_,ei){return done.has(cat.id+"-"+ei);}).length;
+      const step=document.getElementById("step-"+cat.id);
+      step.classList.toggle("done",count===cat.exercises.length);
+      step.querySelector(".status").textContent=count===cat.exercises.length?"✓ Categoria completa":count+" de "+cat.exercises.length+" corretos";
+      const section=document.getElementById(cat.id);
+      section.querySelector(".cat-score").textContent=count+" / "+cat.exercises.length;
+      cat.exercises.forEach(function(_,ei){
+        const card=section.querySelector('[data-key="'+cat.id+"-"+ei+'"]');
+        if(card)card.classList.toggle("correct",done.has(cat.id+"-"+ei));
+      });
+    });
+  }
+  document.getElementById("reset-progress").addEventListener("click",function(){
+    if(window.confirm("Zerar todo o progresso dos exercícios?")){done.clear();save();refresh();}
+  });
+  refresh();
+
+  const rows=document.getElementById("verb-rows");
+  const search=document.getElementById("verb-search");
+  const count=document.getElementById("verb-count");
+  function renderVerbs(){
+    const term=search.value.trim().toLowerCase();
+    const matches=verbs.filter(function(v){return !term||v.join(" ").toLowerCase().includes(term);});
+    rows.innerHTML=matches.map(function(v){return "<tr><td>"+v[0]+"</td><td>"+v[1]+"</td><td>"+v[2]+"</td><td>"+v[3]+"</td></tr>";}).join("");
+    count.textContent=matches.length+" de "+verbs.length+" verbos";
+  }
+  search.addEventListener("input",renderVerbs);
+  renderVerbs();
+})();
+</script>
+</body>
+</html>
